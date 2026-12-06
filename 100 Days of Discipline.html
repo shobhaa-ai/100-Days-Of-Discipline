@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>100 Days of Discipline</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF0F6;--ink:#1F2340;--mut:#5B6080;--sur:#fff;--line:#D6D9E6;--ai:#3B4BC8;--art:#D6456B;--brand:#B7791A;--self:#1F8A7A;--wash:#3B4BC8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14162A;--ink:#E8EAF6;--mut:#9DA2C8;--sur:#1E2140;--line:#33375C;--ai:#8E9BFF;--art:#FF7A9C;--brand:#F0B84A;--self:#4FC9B5;--wash:#8E9BFF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14162A;--ink:#E8EAF6;--mut:#9DA2C8;--sur:#1E2140;--line:#33375C;--ai:#8E9BFF;--art:#FF7A9C;--brand:#F0B84A;--self:#4FC9B5;--wash:#8E9BFF;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font:400 clamp(2.2rem,9vw,3.2rem)/1.05 "Young Serif",Georgia,serif;margin:8px 0 4px}
+.sub{color:var(--mut);margin:0 0 20px}
+.stats{display:flex;gap:10px;margin-bottom:18px}
+.stat{flex:1;background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font:400 1.6rem/1.1 "Young Serif",Georgia,serif}
+.stat span{color:var(--mut);font-size:.82rem}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:6px}
+.cell{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--wash) calc(var(--p)*1%),var(--sur));color:var(--ink);font:600 .68rem Figtree,sans-serif;cursor:pointer;padding:0}
+.cell[aria-current="true"]{outline:2px solid var(--ink);outline-offset:1px}
+.cell[disabled]{opacity:.4;cursor:default}
+.cell.full{color:#fff}
+.legend{color:var(--mut);font-size:.82rem;margin:0 0 22px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.nav h2{font:400 1.5rem "Young Serif",Georgia,serif;margin:0}
+.nav button{background:var(--sur);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 14px;font:inherit;cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--wash);width:0;transition:width .25s}
+.area{background:var(--sur);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.area h3{margin:0 0 6px;font:600 1rem Figtree,sans-serif;color:var(--c)}
+.h{display:flex;align-items:center;gap:6px}
+.h button.t{flex:1;display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:0;color:var(--ink);font:inherit;padding:8px 0;cursor:pointer;min-height:44px}
+.box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--c);margin-top:1px;display:grid;place-items:center;color:#fff;font-size:.9rem}
+.on .box{background:var(--c)}
+.on .lbl{text-decoration:line-through;color:var(--mut)}
+.x{background:none;border:0;color:var(--mut);font-size:1.2rem;cursor:pointer;padding:4px 8px}
+.edit{margin-top:22px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mut);font-size:.9rem}
+.edit input,.edit select,.edit button{font:inherit;color:var(--ink);background:var(--sur);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.edit input[type=text]{flex:1;min-width:150px}
+.edit button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>100 days of discipline</h1>
+<p class="sub">Skilled AI engineer. Skilled artist. Calm, kind and happy while you do it.</p>
+<div class="stats" id="stats"></div>
+<div class="grid" id="grid"></div>
+<p class="legend">Each circle fills as you finish more of that day’s habits. Fill 70% or more to count the day.</p>
+<div class="nav"><button id="prev" aria-label="Previous day">‹ Prev</button><h2 id="dtitle"></h2><button id="next" aria-label="Next day">Next ›</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div id="areas"></div>
+<div class="edit">
+<span>Add a habit</span>
+<select id="narea" aria-label="Area"></select>
+<input type="text" id="ntext" maxlength="80" placeholder="e.g. Sketch for 10 minutes">
+<button id="add">Add</button>
+<label>Start date <input type="date" id="start"></label>
+</div>
+</main>
+<script>
+var AREAS=[{id:'ai',name:'AI engineer',c:'--ai'},{id:'art',name:'Artist',c:'--art'},{id:'brand',name:'Job and brand',c:'--brand'},{id:'self',name:'Healthy, calm and kind',c:'--self'}];
+var DEFAULT=[
+['ai','Study AI or ML for 60–90 focused minutes'],['ai','Write code on my AI project and commit it'],['ai','Write down one thing I learned today'],
+['art','Paint or draw for at least 45 minutes'],['art','Study one artist or technique for 15 minutes'],['art','Photograph or log my progress'],
+['brand','Take one job action: apply, message or follow up'],['brand','Post art or process, or work on my shop or portfolio'],
+['self','Move my body for 30 minutes'],['self','Meditate or breathe slowly for 10 minutes'],['self','Phone-free first hour of the day'],['self','Be in bed by 11 pm'],['self','Do something kind for someone'],['self','Do one thing just for fun']
+];
+var S=null;
+function pad(n){return n<10?'0'+n:''+n}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function load(){try{var r=localStorage.getItem('d100');if(r)S=JSON.parse(r)}catch(e){}
+ if(!S||!S.habits){S={start:iso(new Date()),done:{},habits:DEFAULT.map(function(h,i){return{id:'h'+i,area:h[0],text:h[1]}}),n:100}}}
+function save(){try{localStorage.setItem('d100',JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function todayNum(){var a=new Date(S.start+'T00:00:00'),b=new Date();b=new Date(b.getFullYear(),b.getMonth(),b.getDate());
+ return Math.round((b-a)/864e5)+1}
+function pct(d){var ids=S.habits.map(function(h){return h.id}),x=S.done[d]||[];
+ if(!ids.length)return 0;return Math.round(100*x.filter(function(i){return ids.indexOf(i)>-1}).length/ids.length)}
+var sel=1;
+function render(){
+ var T=todayNum(),cur=Math.max(1,Math.min(100,T));
+ var kept=0,streak=0,i;
+ for(i=1;i<=Math.min(100,T);i++){if(pct(i)>=70)kept++}
+ for(i=Math.min(100,T);i>=1;i--){if(pct(i)>=70)streak++;else if(i===T){continue}else break}
+ document.getElementById('stats').innerHTML='<div class="stat"><b>'+(T<1?'Starts soon':'Day '+cur)+'</b><span>of 100</span></div><div class="stat"><b>'+kept+'</b><span>days kept</span></div><div class="stat"><b>'+streak+'</b><span>day streak</span></div>';
+ var g='';
+ for(i=1;i<=100;i++){var p=pct(i);g+='<button class="cell'+(p>=70?' full':'')+'" style="--p:'+p+'" data-d="'+i+'" '+(i>T?'disabled ':'')+(i===sel?'aria-current="true" ':'')+'aria-label="Day '+i+', '+p+'% done">'+i+'</button>'}
+ document.getElementById('grid').innerHTML=g;
+ document.getElementById('dtitle').textContent='Day '+sel+' · '+pct(sel)+'%';
+ document.getElementById('prev').disabled=sel<=1;
+ document.getElementById('next').disabled=sel>=Math.min(100,T);
+ document.getElementById('bar').style.width=pct(sel)+'%';
+ var h='';
+ AREAS.forEach(function(a){
+  var hs=S.habits.filter(function(x){return x.area===a.id});if(!hs.length)return;
+  h+='<section class="area" style="--c:var('+a.c+')"><h3>'+a.name+'</h3>';
+  hs.forEach(function(x){var on=(S.done[sel]||[]).indexOf(x.id)>-1;
+   h+='<div class="h'+(on?' on':'')+'"><button class="t" data-h="'+x.id+'" role="checkbox" aria-checked="'+on+'"><span class="box">'+(on?'✓':'')+'</span><span class="lbl">'+esc(x.text)+'</span></button><button class="x" data-r="'+x.id+'" aria-label="Remove habit">×</button></div>'});
+  h+='</section>'});
+ document.getElementById('areas').innerHTML=h;
+}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('button');if(!t)return;
+ if(t.dataset.d){sel=+t.dataset.d;render();return}
+ if(t.dataset.h){var a=S.done[sel]||[],k=a.indexOf(t.dataset.h);if(k>-1)a.splice(k,1);else a.push(t.dataset.h);S.done[sel]=a;save();render();return}
+ if(t.dataset.r){S.habits=S.habits.filter(function(x){return x.id!==t.dataset.r});save();render();return}
+ if(t.id==='prev'&&sel>1){sel--;render()}
+ if(t.id==='next'&&sel<Math.min(100,todayNum())){sel++;render()}
+ if(t.id==='add'){var v=document.getElementById('ntext').value.trim();if(!v)return;
+  S.habits.push({id:'h'+Date.now(),area:document.getElementById('narea').value,text:v});document.getElementById('ntext').value='';save();render()}
+});
+load();
+document.getElementById('narea').innerHTML=AREAS.map(function(a){return'<option value="'+a.id+'">'+a.name+'</option>'}).join('');
+var st=document.getElementById('start');st.value=S.start;
+st.addEventListener('change',function(){if(st.value){S.start=st.value;save();sel=Math.max(1,Math.min(100,todayNum()));render()}});
+sel=Math.max(1,Math.min(100,todayNum()));
+render();
+</script>
+</body>
+</html>
